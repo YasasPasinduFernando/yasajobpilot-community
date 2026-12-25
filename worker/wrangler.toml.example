@@ -1,0 +1,17 @@
+# Copy to `worker/wrangler.toml` and replace placeholders with YOUR OWN Cloudflare resources.
+name = "yasajobpilot-cron"
+account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+main = "./index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yasajobpilot-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Uncomment ONLY after configuring your own secrets & verifying responsible automation limits.
+# [triggers]
+# crons = ["0 */6 * * *", "30 1 * * *"]
+[triggers]
+crons = []

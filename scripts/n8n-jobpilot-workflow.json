@@ -1,0 +1,93 @@
+{
+  "name": "YasaJobPilot Automated Candidate Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jobpilot-trigger",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node_webhook_trigger",
+      "name": "JobPilot Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// YasaJobPilot Candidate Matching & Policy Gate\nconst payload = $json.body || $json;\nconst job = payload.job || {};\nconst fitScore = payload.fitScore || 0;\n\n// Enforce Safety Guardrails\nconst isLinkedIn = (job.url || '').toLowerCase().includes('linkedin.com');\nconst passesScore = fitScore >= 75;\nconst passesSafety = !isLinkedIn;\n\nreturn [{\n  json: {\n    jobId: job.id,\n    title: job.title,\n    employer: job.employer,\n    fitScore,\n    eligibleForAutoPrepare: passesScore && passesSafety,\n    requiresHumanApproval: true,\n    processedAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node_evaluate_match",
+      "name": "Evaluate Career Match",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.eligibleForAutoPrepare }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node_if_eligible",
+      "name": "If Match Eligible",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare Application Task for Local Workstation Bridge\nconst item = $json;\nreturn [{\n  json: {\n    action: 'prepare_application',\n    jobId: item.jobId,\n    title: item.title,\n    employer: item.employer,\n    status: 'draft_prepared',\n    approvalRequired: true,\n    note: 'Evaluated by local n8n engine. Awaiting workstation bridge local document rendering.'\n  }\n}];"
+      },
+      "id": "node_prepare_task",
+      "name": "Prepare Application Task",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, 240]
+    }
+  ],
+  "connections": {
+    "JobPilot Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Career Match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Career Match": {
+      "main": [
+        [
+          {
+            "node": "If Match Eligible",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Match Eligible": {
+      "main": [
+        [
+          {
+            "node": "Prepare Application Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

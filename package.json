@@ -1,0 +1,45 @@
+{
+  "name": "yasajobpilot-community",
+  "private": false,
+  "version": "0.9.0",
+  "license": "MIT",
+  "description": "Privacy-first, review-before-submit job discovery, CV matching, and application tracking workflow.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start:local": "node server/index.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e:local": "npx vite-node scripts/e2e-local-verify.mjs",
+    "typecheck": "tsc --noEmit",
+    "bridge": "node scripts/local-bridge.mjs",
+    "bridge:once": "node scripts/local-bridge.mjs --once",
+    "verify:d1": "node scripts/verify-d1-binding.mjs",
+    "pages:deploy": "npm run verify:d1 && npm run build && wrangler pages deploy dist",
+    "worker:deploy": "npm run verify:d1 && wrangler deploy --config worker/wrangler.toml"
+  },
+  "dependencies": {
+    "lucide-react": "^1.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261023.1",
+    "@types/node": "^22.8.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.132.0"
+  }
+}

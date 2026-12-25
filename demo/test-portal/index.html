@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YasaJobPilot Local Test Application Portal</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 32px; }
+    .card { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .warn { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px; margin-top: 16px; font-size: 13px; color: #92400e; }
+    button { margin-top: 18px; padding: 11px 18px; background: #0284c7; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    #result { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Local Sandbox Portal — No Real Employer</span>
+    <h1>Mock Job Application Form</h1>
+    <p id="jobLabel" style="color:#475569;font-size:14px;">Test vacancy: <strong>Demo Role</strong></p>
+
+    <form id="appForm">
+      <label for="fullName">Full Name</label>
+      <input id="fullName" name="fullName" placeholder="Alex Perera" required />
+
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" placeholder="alex.perera@example.com" required />
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" placeholder="+00 000 000 0000" />
+
+      <label for="coverLetter">Cover Letter Summary</label>
+      <textarea id="coverLetter" name="coverLetter" rows="4" placeholder="Write a concise, truthful summary..."></textarea>
+
+      <div class="warn">
+        <strong>Sensitive Question (Manual Review Gate)</strong>
+        <label for="workAuth">Are you legally authorized to work without visa sponsorship?</label>
+        <select id="workAuth" name="workAuth">
+          <option value="">-- Select manually --</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        <label style="margin-top:12px;">
+          <input type="checkbox" id="mockCaptcha" style="width:auto;margin-right:8px;" />
+          I am not a robot (Mock CAPTCHA — must be completed manually)
+        </label>
+      </div>
+
+      <button type="submit">Submit Test Application</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById('jobLabel').innerHTML = 'Test vacancy: <strong>' + (params.get('job') || 'mock_fullstack_03') + '</strong>';
+    document.getElementById('appForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!document.getElementById('mockCaptcha').checked) {
+        alert('Manual action required: please complete the Mock CAPTCHA checkbox.');
+        return;
+      }
+      const out = document.getElementById('result');
+      out.style.display = 'block';
+      out.textContent = 'Test application recorded locally for ' + document.getElementById('fullName').value + ' (no external email sent).';
+    });
+  </script>
+</body>
+</html>

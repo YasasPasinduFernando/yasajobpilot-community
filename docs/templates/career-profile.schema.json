@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "YasaJobPilot Career Profile Schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "employment",
+              "education",
+              "technical_skill",
+              "project",
+              "certification",
+              "achievement",
+              "domain_knowledge",
+              "preference",
+              "responsibility"
+            ]
+          },
+          "claim": {
+            "type": "string"
+          },
+          "source_path": {
+            "type": "string"
+          },
+          "source_locator": {
+            "type": "string"
+          },
+          "evidence_summary": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "user-confirmed",
+              "rejected"
+            ]
+          },
+          "privacy_classification": {
+            "type": "string",
+            "enum": [
+              "public",
+              "internal-portfolio",
+              "confidential-sanitized"
+            ]
+          },
+          "can_use_in_cv": {
+            "type": "boolean"
+          },
+          "can_use_in_cover_letter": {
+            "type": "boolean"
+          },
+          "can_use_in_recruiter_email": {
+            "type": "boolean"
+          },
+          "can_use_in_application_form": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fact_id",
+          "category",
+          "claim",
+          "source_path",
+          "source_locator",
+          "confidence",
+          "verification_status",
+          "privacy_classification"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "facts"
+  ]
+}

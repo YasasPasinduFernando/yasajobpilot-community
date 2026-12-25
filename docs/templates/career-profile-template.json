@@ -1,0 +1,22 @@
+{
+  "$schema": "./career-profile.schema.json",
+  "version": "1.0.0",
+  "note": "Sanitized template. Never store real private documents or confidential employer details in this repository file.",
+  "facts": [
+    {
+      "fact_id": "exp-example-engineer",
+      "category": "employment",
+      "claim": "Held role 'Software Engineer' at Example Org from 2024 to Present.",
+      "source_path": "local-private/career-profile/example.json",
+      "source_locator": "id:example",
+      "evidence_summary": "Sanitized demonstration fact for schema compliance.",
+      "confidence": "high",
+      "verification_status": "user-confirmed",
+      "privacy_classification": "public",
+      "can_use_in_cv": true,
+      "can_use_in_cover_letter": true,
+      "can_use_in_recruiter_email": true,
+      "can_use_in_application_form": true
+    }
+  ]
+}
